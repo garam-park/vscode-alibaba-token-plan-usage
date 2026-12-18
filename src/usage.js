@@ -4,6 +4,38 @@ const ORIGIN = 'https://modelstudio.console.alibabacloud.com';
 const API = 'zeldaHttp.apikeyMgr./tokenplan/personal/api/v2/usage';
 const PATTERN = /^per(\d+)(Hour|Day|Week|Month)Percentage$/;
 
+function httpsFetch(url, options) {
+  const https = require('node:https');
+  const progress = options.onProgress || (() => {});
+  return new Promise((resolve, reject) => {
+    progress('서버 연결을 시작했어요.');
+    const req = https.request(url, { method: options.method, headers: options.headers, signal: options.signal }, response => {
+      progress(`서버가 응답했어요 (HTTP ${response.statusCode}).`);
+      const chunks = [];
+      let size = 0;
+      response.on('data', chunk => {
+        size += chunk.length;
+        if (size > 2 * 1024 * 1024) { response.destroy(new Error('응답 크기가 너무 커요.')); return; }
+        chunks.push(chunk);
+      });
+      response.on('error', reject);
+      response.on('end', () => resolve({
+        ok: response.statusCode >= 200 && response.statusCode < 300,
+        status: response.statusCode,
+        json: async () => JSON.parse(Buffer.concat(chunks).toString('utf8'))
+      }));
+    });
+    req.on('socket', socket => {
+      progress('연결 준비 중이에요.');
+      socket.once('lookup', err => progress(err ? '서버 주소 확인에 실패했어요.' : '서버 주소를 확인했어요.'));
+      socket.once('connect', () => progress('서버와 연결했어요.'));
+      socket.once('secureConnect', () => progress('보안 연결을 완료했어요.'));
+    });
+    req.on('error', reject);
+    req.end(options.body);
+  });
+}
+
 function requestOptions(cookie, baseUrl, timeoutMs = 15000, extra = {}) {
   const apiOrigin = extra.apiOrigin || 'https://bailian-singapore-cs.alibabacloud.com';
   const pageOrigin = extra.pageOrigin || ORIGIN;
@@ -28,15 +60,15 @@ function requestOptions(cookie, baseUrl, timeoutMs = 15000, extra = {}) {
   const url = new URL('/data/api.json', baseUrl || apiOrigin);
   if (url.protocol !== 'https:' || !['modelstudio.console.alibabacloud.com', 'bailian-singapore-cs.alibabacloud.com'].includes(url.hostname)) throw new Error('허용되지 않은 콘솔 주소예요.');
   url.search = new URLSearchParams({ action: 'IntlBroadScopeAspnGateway', product: 'sfm_bailian', api: API, _v: 'undefined' });
-  return { url, options: { method: 'POST', headers, body: body.toString(), redirect: 'error', signal: AbortSignal.timeout(timeoutMs) } };
+  return { url, options: { method: 'POST', headers, body: body.toString(), redirect: 'error', signal: AbortSignal.timeout(timeoutMs), onProgress: extra.onProgress } };
 }
 
-async function fetchUsageResponse(cookie, baseUrl, fetchImpl = fetch, timeoutMs = 15000, extra = {}) {
+async function fetchUsageResponse(cookie, baseUrl, fetchImpl = httpsFetch, timeoutMs = 15000, extra = {}) {
   const { url, options } = requestOptions(cookie, baseUrl, timeoutMs, extra);
   let response;
   try { response = await fetchImpl(url, options); }
   catch (error) {
-    const code = error.cause && error.cause.code;
+    const code = error.code || (error.cause && error.cause.code);
     throw new Error(code ? `네트워크 연결 실패 (${code})` : `네트워크 연결 실패 (${error.name})`);
   }
   let data;
@@ -65,8 +97,8 @@ function summarizeResponse(data) {
   const root = data && typeof data === 'object' ? data : {};
   return { topLevelKeys: Object.keys(root), success: root.success, errorCode: root.errorCode || root.code, errorMessage: safeMessage(root), successResponseKeys: root.successResponse && typeof root.successResponse === 'object' ? Object.keys(root.successResponse) : [], usageFieldPaths: paths };
 }
-async function fetchUsage(cookie, baseUrl, fetchImpl = fetch, timeoutMs = 15000) {
-  const data = await fetchUsageResponse(cookie, baseUrl, fetchImpl, timeoutMs);
+async function fetchUsage(cookie, baseUrl, fetchImpl = httpsFetch, timeoutMs = 15000, extra = {}) {
+  const data = await fetchUsageResponse(cookie, baseUrl, fetchImpl, timeoutMs, extra);
   return parseUsage(data);
 }
 

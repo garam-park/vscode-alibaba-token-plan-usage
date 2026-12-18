@@ -54,7 +54,7 @@ async function main() {
     acsToken: process.env.QWTP_ACS_TOKEN,
     secToken: process.env.QWTP_SEC_TOKEN
   };
-  const response = await fetchUsageResponse(cookie, baseUrl, fetch, 15000, requestContext);
+  const response = await fetchUsageResponse(cookie, baseUrl, undefined, 15000, requestContext);
   let usages;
   try { usages = parseUsage(response); }
   catch (error) {
