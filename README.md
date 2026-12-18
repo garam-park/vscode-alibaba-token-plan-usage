@@ -9,6 +9,12 @@ VS Code 상태바에서 Qwen Token Plan 사용률, 시간 경과에 따른 기�
 3. Alibaba Cloud Model Studio에 로그인한 브라우저에서 해당 콘솔 요청의 `Cookie` 헤더 전체를 복사해 입력해요. 쿠키는 VS Code 보안 저장소에 보관돼요.
 4. 상태바를 클릭하면 새로고침해요. **QWTP: 로그인 쿠키 삭제** 명령으로 쿠키를 삭제할 수 있어요.
 
+## 설치 파일 빌드
+
+`npm install`로 개발 도구를 준비한 뒤 `npm run build`를 실행하면 VSIX 설치 파일이 `out/`에 생성돼요. VS Code 명령 팔레트의 **Extensions: Install from VSIX...**에서 설치할 수 있어요.
+
+확장 실행 코드는 `src/`, 사용량 조회 코드는 `src/usage/`, 개발용 점검 스크립트는 `scripts/`, 미리보기는 `preview/`, 테스트는 `test/`에 있어요.
+
 ## 코드 단위로 API 먼저 확인하기
 
 VS Code 확장 호스트를 실행하지 않고 Node.js에서 조회 요청과 응답 파싱만 확인할 수 있어요.
