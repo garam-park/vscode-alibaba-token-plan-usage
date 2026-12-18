@@ -1,7 +1,7 @@
 'use strict';
 const vscode = require('vscode');
 const { format, status, remaining } = require('./usage');
-const { queryUsageInWorker } = require('./worker-client');
+const { queryUsageInWorker } = require('./usage/worker-client');
 const SECRET = 'qctp.cookie';
 
 async function withTimeout(operation, milliseconds, message) {

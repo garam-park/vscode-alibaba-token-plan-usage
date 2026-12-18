@@ -1,6 +1,6 @@
 'use strict';
 
-const { fetchUsage } = require('./usage');
+const { fetchUsage } = require('./index');
 let input = '';
 process.stdin.setEncoding('utf8');
 process.stdin.on('data', chunk => {
