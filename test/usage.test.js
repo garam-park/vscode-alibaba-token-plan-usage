@@ -9,13 +9,15 @@ test('extracts nested quota windows and calculates elapsed allowance', () => {
   assert.equal(month.used, 63.9);
   assert.ok(Math.abs(month.expected - 70.9677) < 0.001);
   assert.equal(day.used, 20);
-  assert.equal(format(month, now), 'QWTP 63.90 / 71.0 | 9d 적정');
+  assert.equal(format(month, now), 'QWTP 63.90 /71.0 | 9d · 적정');
 });
 test('status boundaries and missing reset', () => {
   assert.equal(status(40, 50), '여유');
   assert.equal(status(40.1, 50), '적정');
   assert.equal(status(55, 50), '빠름');
-  assert.equal(status(100, 100), '초과');
+  assert.equal(status(59.9, 50), '빠름');
+  assert.equal(status(60, 50), '초과');
+  assert.equal(status(100, 100), '적정');
   assert.equal(status(20, null), '확인 필요');
   assert.equal(remaining(null), '--');
   assert.equal(parseUsage({ per1DayPercentage: 0.5 })[0].expected, null);

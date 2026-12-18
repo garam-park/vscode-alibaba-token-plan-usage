@@ -104,10 +104,9 @@ function parseUsage(root, now = Date.now()) {
   return result.sort ( (a, b) => b.duration - a.duration );
 }
 function status(used, expected) {
-  if (used >= 100) return '초과';
   if (expected === null) return '확인 필요';
   const diff = used - expected;
-  return diff <= -10 ? '여유' : diff < 5 ? '적정' : '빠름';
+  return diff <= -10 ? '여유' : diff < 5 ? '적정' : diff < 10 ? '빠름' : '초과';
 }
 function remaining(reset, now = Date.now()) {
   if (!reset) return '--';
@@ -115,6 +114,6 @@ function remaining(reset, now = Date.now()) {
   return diff >= 86400000 ? `${Math.floor(diff / 86400000)}d` : `${Math.floor(diff / 3600000)}h${Math.floor(diff % 3600000 / 60000)}m`;
 }
 function format(item, now = Date.now()) {
-  return `QWTP ${item.used.toFixed(2)} / ${item.expected === null ? '--' : item.expected.toFixed(1)} | ${remaining(item.reset, now)} ${status(item.used, item.expected)}`;
+  return `QWTP ${item.used.toFixed(2)} /${item.expected === null ? '--' : item.expected.toFixed(1)} | ${remaining(item.reset, now)} · ${status(item.used, item.expected)}`;
 }
 module.exports = { requestOptions, fetchUsageResponse, fetchUsage, summarizeResponse, parseUsage, status, remaining, format };
