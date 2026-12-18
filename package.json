@@ -18,7 +18,7 @@
       "title": "Qwen Token Plan Usage",
       "properties": {
         "qctp.refreshMinutes": { "type": "number", "default": 5, "minimum": 1, "description": "사용량 자동 갱신 간격(분)" },
-        "qctp.baseUrl": { "type": "string", "default": "https://modelstudio.console.alibabacloud.com", "description": "Alibaba Cloud Model Studio 콘솔 주소" }
+        "qctp.baseUrl": { "type": "string", "default": "https://bailian-singapore-cs.alibabacloud.com", "description": "Alibaba Cloud Model Studio 사용량 API 주소" }
       }
     }
   },

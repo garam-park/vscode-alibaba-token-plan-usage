@@ -1,7 +1,7 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { parseUsage, status, remaining, format, requestOptions } = require('../src/usage');
+const { parseUsage, status, remaining, format, requestOptions, fetchUsageResponse } = require('../src/usage');
 
 test('extracts nested quota windows and calculates elapsed allowance', () => {
   const now = Date.UTC(2026, 0, 22), reset = Date.UTC(2026, 0, 31);
@@ -26,4 +26,8 @@ test('rejects errors and limits credentials to the console host', () => {
   const { options } = requestOptions('a=b; csrf=secret', 'https://modelstudio.console.alibabacloud.com');
   assert.equal(options.headers['x-csrf-token'], 'secret');
   assert.equal(options.redirect, 'error');
+});
+
+test('reports page reload/token rejection clearly without exposing response secrets', async () => {
+  await assert.rejects(fetchUsageResponse('session=fake', 'https://modelstudio.console.alibabacloud.com', async () => ({ ok: true, json: async () => ({ success: false, code: 'PostonlyOrTokenError', message: 'Please reload the page.' }) })), /PostonlyOrTokenError.*추가 요청 토큰/);
 });
