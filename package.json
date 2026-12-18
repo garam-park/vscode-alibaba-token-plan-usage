@@ -12,6 +12,7 @@
     "commands": [
       { "command": "qctp.setCookie", "title": "QWTP: 로그인 쿠키 설정" },
       { "command": "qctp.refresh", "title": "QWTP: 사용량 새로고침" },
+      { "command": "qctp.setRefreshInterval", "title": "QWTP: 새로고침 간격 설정" },
       { "command": "qctp.clearCookie", "title": "QWTP: 로그인 쿠키 삭제" }
     ],
     "configuration": {
