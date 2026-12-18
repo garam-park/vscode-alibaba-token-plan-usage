@@ -13,6 +13,8 @@ VS Code 상태바에서 Qwen Token Plan 사용률, 시간 경과에 따른 기�
 
 `npm install`로 개발 도구를 준비한 뒤 `npm run build`를 실행하면 VSIX 설치 파일이 `out/`에 생성돼요. VS Code 명령 팔레트의 **Extensions: Install from VSIX...**에서 설치할 수 있어요.
 
+GitHub에서는 코드가 푸시되거나 풀 리퀘스트가 생성될 때, 또는 **Actions → Build VSIX → Run workflow**에서 직접 실행할 때 빌드해요. 실행이 완료되면 해당 실행 화면의 **Artifacts → qctp-usages-vsix**에서 설치 파일이 들어 있는 ZIP을 내려받을 수 있어요.
+
 확장 실행 코드는 `src/`, 사용량 조회 코드는 `src/usage/`, 개발용 점검 스크립트는 `scripts/`, 미리보기는 `preview/`, 테스트는 `test/`에 있어요.
 
 ## 코드 단위로 API 먼저 확인하기
