@@ -1,0 +1,26 @@
+{
+  "name": "qctp-usages",
+  "displayName": "Qwen Token Plan Usage",
+  "description": "Show Qwen Token Plan usage in the status bar.",
+  "version": "0.1.0",
+  "publisher": "local",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Other"],
+  "main": "./src/extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "commands": [
+      { "command": "qctp.setCookie", "title": "QWTP: 로그인 쿠키 설정" },
+      { "command": "qctp.refresh", "title": "QWTP: 사용량 새로고침" },
+      { "command": "qctp.clearCookie", "title": "QWTP: 로그인 쿠키 삭제" }
+    ],
+    "configuration": {
+      "title": "Qwen Token Plan Usage",
+      "properties": {
+        "qctp.refreshMinutes": { "type": "number", "default": 5, "minimum": 1, "description": "사용량 자동 갱신 간격(분)" },
+        "qctp.baseUrl": { "type": "string", "default": "https://modelstudio.console.alibabacloud.com", "description": "Alibaba Cloud Model Studio 콘솔 주소" }
+      }
+    }
+  },
+  "scripts": { "test": "node --test test/*.test.js" }
+}
