@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QWTP 상태바 미리보기</title>
+  <style>
+    :root { color-scheme: dark; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #181818; color: #dedede; }
+    * { box-sizing: border-box; }
+    body { max-width: 1040px; margin: 0 auto; padding: 48px 28px 70px; }
+    .eyebrow { color: #9d9d9d; font-size: 12px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; }
+    h1 { margin: 10px 0 8px; color: #f1f1f1; font-size: 26px; letter-spacing: -.03em; }
+    .intro { color: #aaa; line-height: 1.6; margin: 0 0 34px; }
+    h2 { font-size: 15px; margin: 30px 0 8px; color: #eee; }
+    .caption { color: #9b9b9b; font-size: 13px; margin: 0 0 15px; line-height: 1.5; }
+    .cases { border-top: 1px solid #353535; }
+    .case { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 22px; padding: 18px 0; align-items: center; border-bottom: 1px solid #353535; }
+    .case h3 { color: #e2e2e2; font-size: 14px; margin: 0 0 5px; }
+    .case p { color: #aaa; font-size: 12px; line-height: 1.5; margin: 0; }
+    .window { min-width: 0; border: 1px solid #484848; border-radius: 5px; background: #1f1f1f; overflow: visible; }
+    .editor { height: 38px; padding: 10px 13px; color: #777; font-size: 11px; }
+    .bar { min-height: 29px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 9px; background: #30243c; color: #d9d3df; border-radius: 0 0 4px 4px; font-size: 12px; }
+    .bar-left { color: #c7bfd0; white-space: nowrap; }
+    .usage { position: relative; display: inline-block; padding: 6px 7px; white-space: nowrap; cursor: default; }
+    .usage:hover, .usage:focus-visible { background: #ffffff1b; outline: 1px solid #aaa5; outline-offset: -1px; }
+    .relaxed { color: #83c995; } .normal { color: #e2dce6; } .fast { color: #f3c777; } .over { color: #ff9696; } .muted { color: #c9c3cf; }
+    .tooltip { display: none; position: absolute; bottom: calc(100% + 4px); right: 0; z-index: 2; width: 250px; white-space: normal; background: #252526; border: 1px solid #555; color: #dedede; padding: 12px 14px; box-shadow: 0 5px 18px #0009; font-size: 12px; line-height: 1.65; }
+    .usage:hover .tooltip, .usage:focus-visible .tooltip { display: block; }
+    .tooltip strong { display: block; color: #fff; margin-bottom: 6px; }
+    .tooltip .meta { color: #aaa; margin-top: 7px; border-top: 1px solid #444; padding-top: 7px; }
+    .note { color: #969696; font-size: 12px; line-height: 1.6; margin: 18px 0 0; }
+    @media (max-width: 650px) { body { padding: 32px 16px; } .case { grid-template-columns: 1fr; gap: 10px; } .bar { font-size: 11px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Qwen Token Plan · VS Code</div>
+    <h1>상태바 미리보기</h1>
+    <p class="intro">사용 속도와 조회 상태에 따라 상태바가 어떻게 보이는지 확인해요.<br>사용량에 마우스를 올리거나 키보드로 선택하면 상세 정보가 나타나요.</p>
+  </header>
+  <main>
+    <section aria-labelledby="usage-heading">
+      <h2 id="usage-heading">사용 속도</h2>
+      <p class="caption">실제 사용률과 경과 시간 기준 사용률의 차이로 상태를 구분해요.</p>
+      <div class="cases">
+        <article class="case"><div><h3>여유</h3><p>기준보다 10%p 이상 적게 사용</p></div><div class="window"><div class="editor">editor.ts</div><div class="bar"><span class="bar-left">⑂ main　 ⓧ 0　⚠ 0</span><span class="usage relaxed" tabindex="0">QWTP 45.00 /68.7 | 9d · 여유<span class="tooltip"><strong>Qwen Token Plan 사용량</strong>1개월 한도<br>사용률: 45.00%<br>경과 시간 기준 사용률: 68.7%<br>상태: 여유<br>초기화까지: 9d<div class="meta">자동 새로고침: 5분마다<br>클릭하면 새로고침해요.</div></span></span></div></div></article>
+        <article class="case"><div><h3>적정</h3><p>기준보다 10%p 적은 구간부터<br>5%p 미만 많은 구간</p></div><div class="window"><div class="editor">editor.ts</div><div class="bar"><span class="bar-left">⑂ main　 ⓧ 0　⚠ 0</span><span class="usage normal" tabindex="0">QWTP 63.90 /68.7 | 9d · 적정<span class="tooltip"><strong>Qwen Token Plan 사용량</strong>1개월 한도<br>사용률: 63.90%<br>경과 시간 기준 사용률: 68.7%<br>상태: 적정<br>초기화까지: 9d<div class="meta">자동 새로고침: 5분마다<br>클릭하면 새로고침해요.</div></span></span></div></div></article>
+        <article class="case"><div><h3>빠름</h3><p>기준보다 5%p 이상 10%p 미만 많이 사용</p></div><div class="window"><div class="editor">editor.ts</div><div class="bar"><span class="bar-left">⑂ main　 ⓧ 0　⚠ 0</span><span class="usage fast" tabindex="0">QWTP 76.00 /68.7 | 9d · 빠름<span class="tooltip"><strong>Qwen Token Plan 사용량</strong>1개월 한도<br>사용률: 76.00%<br>경과 시간 기준 사용률: 68.7%<br>상태: 빠름<br>초기화까지: 9d<div class="meta">자동 새로고침: 5분마다<br>클릭하면 새로고침해요.</div></span></span></div></div></article>
+        <article class="case"><div><h3>초과</h3><p>기준보다 10%p 이상 많이 사용</p></div><div class="window"><div class="editor">editor.ts</div><div class="bar"><span class="bar-left">⑂ main　 ⓧ 0　⚠ 0</span><span class="usage over" tabindex="0">QWTP 82.00 /68.7 | 9d · 초과<span class="tooltip"><strong>Qwen Token Plan 사용량</strong>1개월 한도<br>사용률: 82.00%<br>경과 시간 기준 사용률: 68.7%<br>상태: 초과<br>초기화까지: 9d<div class="meta">자동 새로고침: 5분마다<br>클릭하면 새로고침해요.</div></span></span></div></div></article>
+      </div>
+    </section>
+    <section aria-labelledby="other-heading">
+      <h2 id="other-heading">그 밖의 상태</h2>
+      <p class="caption">초기화 정보가 없거나 조회가 진행 중일 때의 모습이에요.</p>
+      <div class="cases">
+        <article class="case"><div><h3>초기화 정보 없음</h3><p>기준 사용률과 상태를 계산할 수 없어요.</p></div><div class="window"><div class="editor">editor.ts</div><div class="bar"><span class="bar-left">⑂ main　 ⓧ 0　⚠ 0</span><span class="usage normal" tabindex="0">QWTP 42.00 /-- | -- · 확인 필요<span class="tooltip"><strong>Qwen Token Plan 사용량</strong>1일 한도<br>사용률: 42.00%<br>경과 시간 기준 사용률: 확인 불가<br>상태: 확인 필요<br>초기화까지: 확인 불가</span></span></div></div></article>
+        <article class="case"><div><h3>조회 중</h3><p>저장된 쿠키로 사용량을 확인하고 있어요.</p></div><div class="window"><div class="editor">editor.ts</div><div class="bar"><span class="bar-left">⑂ main　 ⓧ 0　⚠ 0</span><span class="usage muted" tabindex="0">⟳ QWTP 조회 중<span class="tooltip">사용량 서버에 연결하고 있어요.</span></span></div></div></article>
+        <article class="case"><div><h3>로그인 필요</h3><p>사용량 조회를 위해 쿠키 설정이 필요해요.</p></div><div class="window"><div class="editor">editor.ts</div><div class="bar"><span class="bar-left">⑂ main　 ⓧ 0　⚠ 0</span><span class="usage muted" tabindex="0">QWTP 로그인 필요<span class="tooltip">명령 팔레트에서 QWTP: 로그인 쿠키 설정을 실행하세요.</span></span></div></div></article>
+        <article class="case"><div><h3>조회 실패</h3><p>연결이나 인증을 확인하고 다시 시도해요.</p></div><div class="window"><div class="editor">editor.ts</div><div class="bar"><span class="bar-left">⑂ main　 ⓧ 0　⚠ 0</span><span class="usage muted" tabindex="0">QWTP 조회 실패<span class="tooltip">사용량을 불러오지 못했어요.<br>클릭하여 다시 시도하세요.</span></span></div></div></article>
+      </div>
+    </section>
+    <p class="note">모든 숫자는 예시예요. 실제 글자색은 선택한 VS Code 테마에 따라 달라져요.</p>
+  </main>
+</body>
+</html>

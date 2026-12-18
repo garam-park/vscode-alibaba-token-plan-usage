@@ -3,24 +3,65 @@
   "displayName": "Qwen Token Plan Usage",
   "description": "Show Qwen Token Plan usage in the status bar.",
   "version": "0.1.0",
+  "license": "MIT",
   "publisher": "local",
-  "engines": { "vscode": "^1.85.0" },
-  "categories": ["Other"],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
   "main": "./src/extension.js",
-  "activationEvents": ["onStartupFinished"],
+  "files": [
+    "src/**",
+    "README.md",
+    "LICENSE"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
   "contributes": {
     "commands": [
-      { "command": "qctp.setCookie", "title": "QWTP: 로그인 쿠키 설정" },
-      { "command": "qctp.refresh", "title": "QWTP: 사용량 새로고침" },
-      { "command": "qctp.clearCookie", "title": "QWTP: 로그인 쿠키 삭제" }
+      {
+        "command": "qctp.setCookie",
+        "title": "QWTP: 로그인 쿠키 설정"
+      },
+      {
+        "command": "qctp.refresh",
+        "title": "QWTP: 사용량 새로고침"
+      },
+      {
+        "command": "qctp.setRefreshInterval",
+        "title": "QWTP: 새로고침 간격 설정"
+      },
+      {
+        "command": "qctp.clearCookie",
+        "title": "QWTP: 로그인 쿠키 삭제"
+      }
     ],
     "configuration": {
       "title": "Qwen Token Plan Usage",
       "properties": {
-        "qctp.refreshMinutes": { "type": "number", "default": 5, "minimum": 1, "description": "사용량 자동 갱신 간격(분)" },
-        "qctp.baseUrl": { "type": "string", "default": "https://modelstudio.console.alibabacloud.com", "description": "Alibaba Cloud Model Studio 콘솔 주소" }
+        "qctp.refreshMinutes": {
+          "type": "number",
+          "default": 5,
+          "minimum": 1,
+          "description": "사용량 자동 갱신 간격(분)"
+        },
+        "qctp.baseUrl": {
+          "type": "string",
+          "default": "https://bailian-singapore-cs.alibabacloud.com",
+          "description": "Alibaba Cloud Model Studio 사용량 API 주소"
+        }
       }
     }
   },
-  "scripts": { "test": "node --test test/*.test.js" }
+  "scripts": {
+    "build": "node -e \"require('fs').mkdirSync('out', {recursive:true})\" && vsce package --no-dependencies --out out/",
+    "test": "node --test test/*.test.js",
+    "check:usage": "node scripts/check-usage.js"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^4.1.1"
+  }
 }

@@ -1,0 +1,7 @@
+.env
+.env
+.env.*
+!.env.example
+node_modules/
+out/
+qctp-usages-0.1.0.vsix
