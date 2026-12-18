@@ -22,5 +22,8 @@
       }
     }
   },
-  "scripts": { "test": "node --test test/*.test.js" }
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "check:usage": "node scripts/check-usage.js"
+  }
 }
